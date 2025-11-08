@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<link rel="icon" imagetype="image/png" href="c:\Users\assouman\Desktop\black.m web\BM.png ">
+<title>About Me - Blac.M</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    background: linear-gradient(to bottom right, #0095d9, #ffc700, #1a1a1a);
+    background-size: 400% 400%;
+    animation: gradientMove 10s ease infinite;
+    overflow-x: hidden;
+  }
+
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  header {
+    text-align: center;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 25px;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    box-shadow: 0 0 15px rgba(255,255,255,0.3);
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 50px auto;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.6);
+    position: relative;
+  }
+
+  h2 {
+    color: #ffd700;
+    border-bottom: 2px solid #ffd700;
+    display: inline-block;
+    padding-bottom: 5px;
+    margin-top: 30px;
+  }
+
+  p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-top: 10px;
+  }
+
+  .photo {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .photo img {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    border: 5px solid #00a1de;
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.5);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+  }
+
+  .photo img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 40px rgba(255,255,255,0.8);
+  }
+
+  /* Navigation */
+  nav {
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  nav a {
+    color: #00a1de;
+    text-decoration: none;
+    background: rgba(255,255,255,0.1);
+    padding: 10px 20px;
+    margin: 0 10px;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+  }
+
+  nav a:hover {
+    background: #ffd700;
+    color: black;
+    box-shadow: 0 0 20px #ffd700;
+  }
+
+  /* AI Voice Reader Button */
+  .voice-controls {
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  button {
+    background: #ffd700;
+    color: black;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+  }
+
+  button:hover {
+    background: #00a1de;
+    color: white;
+    box-shadow: 0 0 25px #00a1de;
+  }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    background: rgba(0,0,0,0.7);
+    margin-top: 50px;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+
+<header>🌟 About Me - Blac.M 🌟</header>
+
+<nav>
+  <a href="index.html">🏠 Home</a>
+  <a href="contact.html">📞 Contact</a>
+ <a href="contact.html"> 🗨️write </a>
+</nav>
+
+<div class="container" id="about-content">
+  <div class="photo">
+    <img src="c:\Users\assouman\Desktop\black.m web\475812062_478958678607871_4780975034231799653_n.jpg" alt="Blac.M Photo">
+  </div>
+
+  <h2>👋 Who I Am</h2>
+  <p>
+    I’m <strong>Blac.M</strong>, a creative <strong>software engineer</strong> and university student from <strong>Rwanda</strong>.
+    I build software solutions and web apps that bring ideas to life. My work blends creativity, logic, and purpose.
+  </p>
+
+  <h2>🎓 Education</h2>
+  <p>
+    I study <strong>Computer Science</strong> at a Rwandan university. My focus is on
+    <strong>software development</strong>, <strong>artificial intelligence</strong>, and <strong>innovation</strong>.
+  </p>
+
+  <h2>💻 Skills & Tools</h2>
+  <p>
+    Languages: Python, JavaScript, C++, HTML, CSS<br>
+    Frameworks: React, Node.js, Flask<br>
+    Tools: Git, GitHub, VS Code, Figma<br>
+    I also design simple mobile apps and experiment with machine learning models.
+  </p>
+
+  <h2>🌈 My Vision</h2>
+  <p>
+    To become a <strong>leading software engineer</strong> in Africa —
+    building tech that empowers communities and inspires the next generation.
+  </p>
+
+  <h2>🌐 Contact</h2>
+  <p>
+    📧 Email: <a href="https://mail.google.com/mail/u/0/#inbox">blackmoster250@gmail.com</a><br>
+    💼 LinkedIn: <a href="#">linkedin.com/in/blacm</a><br>
+    🐱 GitHub: <a href="#">github.com/blacm</a><br>
+  </p>
+
+  <div class="voice-controls">
+    <button onclick="readText()">🔊 Read About Me</button>
+    <button onclick="stopRead()">🛑 Stop Reading</button>
+  </div>
+</div>
+
+<footer>© 2025 Blac.M | Crafted with ❤️ in Rwanda</footer>
+
+<script>
+  function readText() {
+    const text = document.getElementById('about-content').innerText;
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.lang = 'en-US';
+    speech.rate = 1;
+    speech.pitch = 1;
+    speech.volume = 1;
+    speech.voice = speechSynthesis.getVoices().find(voice => voice.name.includes("Male") || voice.name.includes("Google US English")) || null;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(speech);
+  }
+
+  function stopRead() {
+    speechSynthesis.cancel();
+  }
+</script>
+
+</body>
+</html>

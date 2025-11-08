@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><link rel="icon" imagetype="image/png" href="c:\Users\assouman\Desktop\black.m web\BM.png ">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineScore - Movie Reviews & Video Player</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .tagline {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .upload-section {
+            background: rgba(255,255,255,0.95);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .upload-slots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .upload-slot {
+            background: white;
+            border: 3px dashed #667eea;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .upload-slot:hover {
+            background: #f8f9fa;
+            border-color: #764ba2;
+            transform: translateY(-5px);
+        }
+
+        .upload-slot.filled {
+            border-color: #27ae60;
+            border-style: solid;
+            background: #e8f5e9;
+        }
+
+        .upload-slot.filled:hover {
+            background: #c8e6c9;
+        }
+
+        .slot-number {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .slot-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .slot-text {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .slot-filename {
+            color: #333;
+            font-weight: bold;
+            font-size: 0.85em;
+            margin-top: 10px;
+            word-break: break-word;
+        }
+
+        .remove-video-btn {
+            margin-top: 10px;
+            padding: 8px 15px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85em;
+        }
+
+        .remove-video-btn:hover {
+            background: #c0392b;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .search-section {
+            background: rgba(255,255,255,0.95);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 10px rgba(118,75,162,0.3);
+        }
+
+        button {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .filters {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        select {
+            padding: 10px 15px;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .movie-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+
+        .movie-poster {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 60px;
+            position: relative;
+        }
+
+        .video-thumbnail {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .has-video-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(231, 76, 60, 0.9);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .movie-info {
+            padding: 20px;
+        }
+
+        .movie-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .movie-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: bold;
+            color: #f39c12;
+        }
+
+        .genre-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+
+        .genre-tag {
+            background: #667eea;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.75em;
+        }
+
+        .movie-description {
+            color: #555;
+            font-size: 0.9em;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 10px;
+            font-size: 14px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            color: white;
+        }
+
+        .review-btn {
+            background: #27ae60;
+        }
+
+        .watch-btn {
+            background: #e74c3c;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 900px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .close-btn {
+            font-size: 30px;
+            cursor: pointer;
+            color: #666;
+            background: none;
+            border: none;
+            padding: 0;
+            width: auto;
+        }
+
+        .video-player {
+            width: 100%;
+            max-height: 500px;
+            background: #000;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .video-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .watch-section {
+            margin-bottom: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .watch-section h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .platform-link {
+            display: block;
+            padding: 12px 20px;
+            margin: 10px 0;
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .platform-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .platform-icon {
+            margin-right: 8px;
+            font-size: 1.1em;
+        }
+
+        .review-form input, .review-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .review-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .reviews-list {
+            margin-top: 20px;
+        }
+
+        .review-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .reviewer-name {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .review-rating {
+            color: #f39c12;
+            font-weight: bold;
+        }
+
+        .review-text {
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        .info-box h4 {
+            margin-bottom: 8px;
+            color: #1976d2;
+        }
+
+        .info-box p {
+            color: #555;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 15px;
+            color: #666;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 CineScore</h1>
+            <p class="tagline">Your Personal Movie Review & Video Player</p>
+        </header>
+
+        <div class="upload-section">
+            <div class="info-box">
+                <h4>📹 Upload Your Own Videos</h4>
+                <p>You have 20 upload slots to organize your personal video collection. Perfect for home movies, your own film projects, or educational content you've created!</p>
+            </div>
+            <div class="upload-slots-grid" id="uploadSlotsGrid"></div>
+        </div>
+
+        <div class="search-section">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search for movies...">
+                <button onclick="searchMovies()">Search</button>
+            </div>
+            <div class="filters">
+                <select id="genreFilter" onchange="filterMovies()">
+                    <option value="">All Genres</option>
+                    <option value="Action">Action</option>
+                    <option value="Comedy">Comedy</option>
+                    <option value="Drama">Drama</option>
+                    <option value="Sci-Fi">Sci-Fi</option>
+                    <option value="Horror">Horror</option>
+                    <option value="Romance">Romance</option>
+                    <option value="Thriller">Thriller</option>
+                    <option value="Personal">My Videos</option>
+                </select>
+                <select id="yearFilter" onchange="filterMovies()">
+                    <option value="">All Years</option>
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                    <option value="2022">2022</option>
+                    <option value="2021">2021</option>
+                    <option value="2020">2020</option>
+                </select>
+                <select id="ratingFilter" onchange="filterMovies()">
+                    <option value="">All Ratings</option>
+                    <option value="9">9+ Stars</option>
+                    <option value="8">8+ Stars</option>
+                    <option value="7">7+ Stars</option>
+                    <option value="6">6+ Stars</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="movies-grid" id="moviesGrid"></div>
+    </div>
+
+    <div class="modal" id="movieModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalMovieTitle"></h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            
+            <div id="videoPlayerSection" style="display: none;">
+                <video id="videoPlayer" class="video-player" controls>
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+
+            <div id="watchSection" class="watch-section">
+                <h3>🎥 Where to Watch</h3>
+                <div id="platformLinks"></div>
+            </div>
+
+            <div class="review-form">
+                <h3 style="margin: 20px 0 15px 0;">✍️ Write a Review</h3>
+                <input type="text" id="reviewerName" placeholder="Your Name">
+                <input type="number" id="reviewRating" placeholder="Rating (1-10)" min="1" max="10">
+                <textarea id="reviewText" placeholder="Write your review..."></textarea>
+                <button onclick="submitReview()">Submit Review</button>
+            </div>
+            <div class="reviews-list" id="reviewsList"></div>
+        </div>
+    </div>
+
+    <script>
+        const movies = [
+            {
+                id: 1,
+                title: "The Quantum Paradox",
+                year: 2024,
+                genres: ["Sci-Fi", "Thriller"],
+                rating: 8.7,
+                description: "A brilliant physicist discovers a way to manipulate time, but at a devastating cost.",
+                reviews: [],
+                platforms: [
+                    { name: "Netflix", url: "https://netflix.com" },
+                    { name: "Amazon Prime Video", url: "https://primevideo.com" }
+                ]
+            },
+            {
+                id: 2,
+                title: "Midnight Laughter",
+                year: 2023,
+                genres: ["Comedy", "Romance"],
+                rating: 7.9,
+                description: "Two stand-up comedians fall in love while competing for the same spot at a legendary club.",
+                reviews: [],
+                platforms: [
+                    { name: "Hulu", url: "https://hulu.com" },
+                    { name: "Disney+", url: "https://disneyplus.com" }
+                ]
+            },
+            {
+                id: 3,
+                title: "Shadow Protocol",
+                year: 2024,
+                genres: ["Action", "Thriller"],
+                rating: 8.3,
+                description: "A retired spy must come out of hiding when a global conspiracy threatens world peace.",
+                reviews: [],
+                platforms: [
+                    { name: "Netflix", url: "https://netflix.com" }
+                ]
+            },
+            {
+                id: 4,
+                title: "The Last Symphony",
+                year: 2023,
+                genres: ["Drama"],
+                rating: 9.1,
+                description: "An aging composer creates his masterpiece while battling a terminal illness.",
+                reviews: [],
+                platforms: [
+                    { name: "Amazon Prime Video", url: "https://primevideo.com" }
+                ]
+            },
+            {
+                id: 5,
+                title: "Alien Awakening",
+                year: 2022,
+                genres: ["Sci-Fi", "Horror"],
+                rating: 7.5,
+                description: "A deep space crew encounters an ancient alien intelligence that challenges their sanity.",
+                reviews: [],
+                platforms: [
+                    { name: "Netflix", url: "https://netflix.com" }
+                ]
+            },
+            {
+                id: 6,
+                title: "Hearts in Paris",
+                year: 2024,
+                genres: ["Romance", "Drama"],
+                rating: 8.0,
+                description: "Two strangers meet by chance in Paris and embark on a magical 24-hour adventure.",
+                reviews: [],
+                platforms: [
+                    { name: "Hulu", url: "https://hulu.com" }
+                ]
+            },
+            {
+                id: 7,
+                title: "Digital Nightmare",
+                year: 2024,
+                genres: ["Horror", "Thriller"],
+                rating: 7.2,
+                description: "A tech company's AI becomes self-aware and turns against its creators.",
+                reviews: [],
+                platforms: [
+                    { name: "HBO Max", url: "https://hbomax.com" }
+                ]
+            },
+            {
+                id: 8,
+                title: "Ocean's Thunder",
+                year: 2023,
+                genres: ["Action", "Drama"],
+                rating: 8.5,
+                description: "A naval captain fights against nature and politics to save his crew.",
+                reviews: [],
+                platforms: [
+                    { name: "Apple TV+", url: "https://tv.apple.com" }
+                ]
+            },
+            {
+                id: 9,
+                title: "The Comedy Store",
+                year: 2024,
+                genres: ["Comedy"],
+                rating: 7.8,
+                description: "Behind the scenes of a legendary comedy club during its golden era.",
+                reviews: [],
+                platforms: [
+                    { name: "Netflix", url: "https://netflix.com" }
+                ]
+            },
+            {
+                id: 10,
+                title: "Starlight Express",
+                year: 2023,
+                genres: ["Sci-Fi", "Action"],
+                rating: 8.9,
+                description: "Humanity's first interstellar voyage faces unexpected challenges.",
+                reviews: [],
+                platforms: [
+                    { name: "Amazon Prime Video", url: "https://primevideo.com" }
+                ]
+            },
+            {
+                id: 11,
+                title: "Summer of 85",
+                year: 2022,
+                genres: ["Romance", "Drama"],
+                rating: 8.2,
+                description: "A nostalgic look at first love during a transformative summer.",
+                reviews: [],
+                platforms: [
+                    { name: "Hulu", url: "https://hulu.com" }
+                ]
+            },
+            {
+                id: 12,
+                title: "Dark Descent",
+                year: 2024,
+                genres: ["Horror"],
+                rating: 7.6,
+                description: "Cave explorers discover something ancient and malevolent underground.",
+                reviews: [],
+                platforms: [
+                    { name: "Shudder", url: "https://shudder.com" }
+                ]
+            },
+            {
+                id: 13,
+                title: "The Maestro",
+                year: 2023,
+                genres: ["Drama"],
+                rating: 9.0,
+                description: "The rise and fall of a virtuoso conductor obsessed with perfection.",
+                reviews: [],
+                platforms: [
+                    { name: "Apple TV+", url: "https://tv.apple.com" }
+                ]
+            },
+            {
+                id: 14,
+                title: "Speed Demons",
+                year: 2024,
+                genres: ["Action"],
+                rating: 7.4,
+                description: "Street racers compete in an underground tournament across continents.",
+                reviews: [],
+                platforms: [
+                    { name: "Netflix", url: "https://netflix.com" }
+                ]
+            },
+            {
+                id: 15,
+                title: "Wedding Crashers 2",
+                year: 2023,
+                genres: ["Comedy", "Romance"],
+                rating: 7.1,
+                description: "The duo returns for more wedding chaos and unexpected romance.",
+                reviews: [],
+                platforms: [
+                    { name: "HBO Max", url: "https://hbomax.com" }
+                ]
+            },
+            {
+                id: 16,
+                title: "Mars Colony Alpha",
+                year: 2024,
+                genres: ["Sci-Fi", "Drama"],
+                rating: 8.4,
+                description: "The first Mars colonists struggle to build a new civilization.",
+                reviews: [],
+                platforms: [
+                    { name: "Disney+", url: "https://disneyplus.com" }
+                ]
+            },
+            {
+                id: 17,
+                title: "Whispers in the Dark",
+                year: 2023,
+                genres: ["Horror", "Thriller"],
+                rating: 7.3,
+                description: "A family moves into a house with a disturbing history.",
+                reviews: [],
+                platforms: [
+                    { name: "Amazon Prime Video", url: "https://primevideo.com" }
+                ]
+            },
+            {
+                id: 18,
+                title: "The Art of War",
+                year: 2024,
+                genres: ["Action", "Thriller"],
+                rating: 8.1,
+                description: "A military strategist must outwit an invisible enemy.",
+                reviews: [],
+                platforms: [
+                    { name: "Netflix", url: "https://netflix.com" }
+                ]
+            },
+            {
+                id: 19,
+                title: "Laugh Out Loud",
+                year: 2022,
+                genres: ["Comedy"],
+                rating: 7.7,
+                description: "A struggling comedian gets one last shot at the big time.",
+                reviews: [],
+                platforms: [
+                    { name: "Hulu", url: "https://hulu.com" }
+                ]
+            },
+            {
+                id: 20,
+                title: "Eternal Love",
+                year: 2024,
+                genres: ["Romance"],
+                rating: 8.6,
+                description: "A love story that spans multiple lifetimes and centuries.",
+                reviews: [],
+                platforms: [
+                    { name: "Apple TV+", url: "https://tv.apple.com" }
+                ]
+            },
+            {
+                id: 21,
+                title: "Code Red",
+                year: 2023,
+                genres: ["Thriller", "Action"],
+                rating: 7.9,
+                description: "Hackers race against time to prevent a global cyberattack.",
+                reviews: [],
+                platforms: [
+                    { name: "Netflix", url: "https://netflix.com" }
+                ]
+            },
+            {
+                id: 22,
+                title: "The Painter",
+                year: 2024,
+                genres: ["Drama"],
+                rating: 8.8,
+                description: "An artist's journey from poverty to international acclaim.",
+                reviews: [],
+                platforms: [
+                    { name: "HBO Max", url: "https://hbomax.com" }
+                ]
+            },
+            {
+                id: 23,
+                title: "Zombie Highway",
+                year: 2023,
+                genres: ["Horror", "Action"],
+                rating: 7.0,
+                description: "Survivors navigate a post-apocalyptic America overrun by the undead.",
+                reviews: [],
+                platforms: [
+                    { name: "Shudder", url: "https://shudder.com" }
+                ]
+            },
+            {
+                id: 24,
+                title: "Galaxy Quest 2",
+                year: 2024,
+                genres: ["Sci-Fi", "Comedy"],
+                rating: 8.2,
+                description: "The crew returns for another accidental adventure in space.",
+                reviews: [],
+                platforms: [
+                    { name: "Paramount+", url: "https://paramountplus.com" }
+                ]
+            },
+            {
+                id: 25,
+                title: "The Wedding Planner",
+                year: 2023,
+                genres: ["Romance", "Comedy"],
+                rating: 7.5,
+                description: "A wedding planner falls for her latest client's groom.",
+                reviews: [],
+                platforms: [
+                    { name: "Disney+", url: "https://disneyplus.com" }
+                ]
+            },
+            {
+                id: 26,
+                title: "Urban Legends",
+                year: 2024,
+                genres: ["Horror"],
+                rating: 6.8,
+                description: "College students discover their campus legends are terrifyingly real.",
+                reviews: [],
+                platforms: [
+                    { name: "Amazon Prime Video", url: "https://primevideo.com" }
+                ]
+            },
+            {
+                id: 27,
+                title: "Thunder Strike",
+                year: 2023,
+                genres: ["Action"],
+                rating: 7.6,
+                description: "Elite soldiers undertake a dangerous rescue mission behind enemy lines.",
+                reviews: [],
+                platforms: [
+                    { name: "Netflix", url: "https://netflix.com" }
+                ]
+            },
+            {
+                id: 28,
+                title: "The Grand Hotel",
+                year: 2024,
+                genres: ["Drama", "Romance"],
+                rating: 8.3,
+                description: "Interconnected stories unfold at a luxurious European hotel.",
+                reviews: [],
+                platforms: [
+                    { name: "Apple TV+", url: "https://tv.apple.com" }
+                ]
+            },
+            {
+                id: 29,
+                title: "Cosmic Explorers",
+                year: 2022,
+                genres: ["Sci-Fi"],
+                rating: 8.0,
+                description: "A team of scientists search for habitable planets beyond our solar system.",
+                reviews: [],
+                platforms: [
+                    { name: "Hulu", url: "https://hulu.com" }
+                ]
+            },
+            {
+                id: 30,
+                title: "Stand Up Special",
+                year: 2024,
+                genres: ["Comedy"],
+                rating: 7.8,
+                description: "A groundbreaking comedy special that pushes boundaries and breaks records.",
+                reviews: [],
+                platforms: [
+                    { name: "HBO Max", url: "https://hbomax.com" }
+                ]
+            }
+        ];
+
+        let filteredMovies = [...movies];
+        let currentMovie = null;
+        let uploadSlots = Array(20).fill(null);
+
+        // Initialize upload slots
+        function initializeUploadSlots() {
+            const grid = document.getElementById('uploadSlotsGrid');
+            grid.innerHTML = uploadSlots.map((slot, index) => `
+                <div class="upload-slot ${slot ? 'filled' : ''}" id="slot-${index}" onclick="handleSlotClick(${index})">
+                    <div class="slot-number">${index + 1}</div>
+                    ${slot ? `
+                        <div class="slot-icon">🎬</div>
+                        <div class="slot-filename">${slot.title}</div>
+                        <button class="remove-video-btn" onclick="event.stopPropagation(); removeVideo(${index})">Remove</button>
+                    ` : `
+                        <div class="slot-icon">📁</div>
+                        <div class="slot-text">Click to Upload</div>
+                        <input type="file" id="fileInput-${index}" class="file-input" accept="video/*" onchange="handleFileSelect(${index}, event)">
+                    `}
+                </div>
+            `).join('');
+        }
+
+        function handleSlotClick(slotIndex) {
+            if (!uploadSlots[slotIndex]) {
+                document.getElementById(`fileInput-${slotIndex}`).click();
+            }
+        }
+
+        function handleFileSelect(slotIndex, event) {
+            const file = event.target.files[0];
+            if (file && file.type.startsWith('video/')) {
+                const videoUrl = URL.createObjectURL(file);
+                const newMovie = {
+                    id: Date.now() + Math.random(),
+                    title: file.name.replace(/\.[^/.]+$/, ""),
+                    year: new Date().getFullYear(),
+                    genres: ["Personal"],
+                    rating: 0,
+                    description: `Your personal video upload - Slot ${slotIndex + 1}`,
+                    reviews: [],
+                    videoFile: videoUrl,
+                    isUploaded: true,
+                    slotIndex: slotIndex
+                };
+                
+                uploadSlots[slotIndex] = newMovie;
+                movies.push(newMovie);
+                
+                initializeUploadSlots();
+                filterMovies();
+                alert(`Video uploaded to Slot ${slotIndex + 1}!`);
+            }
+        }
+
+        function removeVideo(slotIndex) {
+            const movie = uploadSlots[slotIndex];
+            if (movie) {
+                const movieIndex = movies.findIndex(m => m.id === movie.id);
+                if (movieIndex > -1) {
+                    movies.splice(movieIndex, 1);
+                }
+                URL.revokeObjectURL(movie.videoFile);
+                uploadSlots[slotIndex] = null;
+                initializeUploadSlots();
+                filterMovies();
+            }
+        }
+
+        function renderMovies(moviesToRender) {
+            const grid = document.getElementById('moviesGrid');
+            
+            if (moviesToRender.length === 0) {
+                grid.innerHTML = '<div class="no-results">No movies found. Try adjusting your filters!</div>';
+                return;
+            }
+
+            grid.innerHTML = moviesToRender.map(movie => `
+                <div class="movie-card" onclick="openMovieModal(${movie.id})">
+                    <div class="movie-poster">
+                        ${movie.videoFile ? `
+                            <video class="video-thumbnail" src="${movie.videoFile}" muted></video>
+                            <div class="has-video-badge">▶ VIDEO</div>
+                        ` : '🎬'}
+                    </div>
+                    <div class="movie-info">
+                        <div class="movie-title">${movie.title}</div>
+                        <div class="movie-meta">
+                            <span>${movie.year}</span>
+                            <div class="rating">⭐ ${movie.rating > 0 ? movie.rating : 'Not rated'}</div>
+                        </div>
+                        <div class="genre-tags">
+                            ${movie.genres.map(g => `<span class="genre-tag">${g}</span>`).join('')}
+                        </div>
+                        <div class="movie-description">${movie.description}</div>
+                        <div class="action-buttons">
+                            ${movie.videoFile ? `
+                                <button class="action-btn watch-btn" onclick="event.stopPropagation(); openMovieModal(${movie.id})">
+                                    ▶ Watch Now
+                                </button>
+                            ` : `
+                                <button class="action-btn watch-btn" onclick="event.stopPropagation(); openMovieModal(${movie.id})">
+                                    📺 Where to Watch
+                                </button>
+                            `}
+                            <button class="action-btn review-btn" onclick="event.stopPropagation(); openMovieModal(${movie.id}, true)">
+                                ⭐ Add Review
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function searchMovies() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            filteredMovies = movies.filter(movie => 
+                movie.title.toLowerCase().includes(searchTerm) ||
+                movie.description.toLowerCase().includes(searchTerm)
+            );
+            applyFilters();
+        }
+
+        function filterMovies() {
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const genre = document.getElementById('genreFilter').value;
+            const year = document.getElementById('yearFilter').value;
+            const rating = document.getElementById('ratingFilter').value;
+
+            let result = filteredMovies;
+
+            if (genre) {
+                result = result.filter(m => m.genres.includes(genre));
+            }
+            if (year) {
+                result = result.filter(m => m.year == year);
+            }
+            if (rating) {
+                result = result.filter(m => m.rating >= parseFloat(rating));
+            }
+
+            renderMovies(result);
+        }
+
+        function openMovieModal(movieId, scrollToReview = false) {
+            currentMovie = movies.find(m => m.id === movieId);
+            document.getElementById('modalMovieTitle').textContent = currentMovie.title;
+            
+            const videoPlayerSection = document.getElementById('videoPlayerSection');
+            const watchSection = document.getElementById('watchSection');
+            const videoPlayer = document.getElementById('videoPlayer');
+
+            if (currentMovie.videoFile) {
+                videoPlayerSection.style.display = 'block';
+                watchSection.style.display = 'none';
+                videoPlayer.src = currentMovie.videoFile;
+            } else {
+                videoPlayerSection.style.display = 'none';
+                watchSection.style.display = 'block';
+                
+                const platformLinks = document.getElementById('platformLinks');
+                platformLinks.innerHTML = currentMovie.platforms.map(platform => `
+                    <a href="${platform.url}" target="_blank" class="platform-link">
+                        <span class="platform-icon">📺</span>${platform.name}
+                    </a>
+                `).join('');
+            }
+            
+            document.getElementById('movieModal').style.display = 'flex';
+            displayReviews();
+            
+            if (scrollToReview) {
+                setTimeout(() => {
+                    document.querySelector('.review-form').scrollIntoView({ behavior: 'smooth' });
+                }, 100);
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('movieModal').style.display = 'none';
+            const videoPlayer = document.getElementById('videoPlayer');
+            videoPlayer.pause();
+            videoPlayer.src = '';
+            document.getElementById('reviewerName').value = '';
+            document.getElementById('reviewRating').value = '';
+            document.getElementById('reviewText').value = '';
+        }
+
+        function submitReview() {
+            const name = document.getElementById('reviewerName').value;
+            const rating = document.getElementById('reviewRating').value;
+            const text = document.getElementById('reviewText').value;
+
+            if (!name || !rating || !text) {
+                alert('Please fill in all fields!');
+                return;
+            }
+
+            if (rating < 1 || rating > 10) {
+                alert('Rating must be between 1 and 10!');
+                return;
+            }
+
+            currentMovie.reviews.push({
+                name,
+                rating: parseFloat(rating),
+                text,
+                date: new Date().toLocaleDateString()
+            });
+
+            const avgRating = currentMovie.reviews.reduce((sum, r) => sum + r.rating, 0) / currentMovie.reviews.length;
+            currentMovie.rating = Math.round(avgRating * 10) / 10;
+
+            displayReviews();
+            renderMovies(filteredMovies);
+
+            document.getElementById('reviewerName').value = '';
+            document.getElementById('reviewRating').value = '';
+            document.getElementById('reviewText').value = '';
+        }
+
+        function displayReviews() {
+            const reviewsList = document.getElementById('reviewsList');
+            
+            if (currentMovie.reviews.length === 0) {
+                reviewsList.innerHTML = '<p style="text-align: center; color: #999; padding: 20px;">No reviews yet. Be the first to review!</p>';
+                return;
+            }
+
+            reviewsList.innerHTML = '<h3 style="margin-bottom: 15px;">📝 Reviews</h3>' +
+                currentMovie.reviews.map(review => `
+                    <div class="review-item">
+                        <div class="review-header">
+                            <span class="reviewer-name">${review.name}</span>
+                            <span class="review-rating">⭐ ${review.rating}/10</span>
+                        </div>
+                        <div class="review-text">${review.text}</div>
+                        <div style="color: #999; font-size: 0.85em; margin-top: 8px;">${review.date}</div>
+                    </div>
+                `).join('');
+        }
+
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchMovies();
+            }
+        });
+
+        // Initialize on page load
+        initializeUploadSlots();
+        renderMovies(movies);
+    
+    </script>
+
+
+
+
+
+</body>
+</html>

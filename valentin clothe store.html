@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<title>Blac.M Clothing Shop</title>
+<link rel="icon"  imagetype= "img/png" href="c:\Users\assouman\Desktop\black.m web\BM.png">
+
+
+
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    background: linear-gradient(to bottom right, #0095d9, #ffc700, #1a1a1a);
+    background-size: 400% 400%;
+    animation: gradientMove 10s ease infinite;
+    overflow-x: hidden;
+  }
+
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  header {
+    text-align: center;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 25px;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    box-shadow: 0 0 15px rgba(255,255,255,0.3);
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 50px auto;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.6);
+    position: relative;
+  }
+
+  h2 {
+    color: #ffd700;
+    border-bottom: 2px solid #ffd700;
+    display: inline-block;
+    padding-bottom: 5px;
+    margin-top: 30px;
+  }
+
+  p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-top: 10px;
+  }
+
+  .photo {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .photo img {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    border: 5px solid #00a1de;
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.5);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+  }
+
+  .photo img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 40px rgba(255,255,255,0.8);
+  }
+
+  /* Navigation */
+  nav {
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  nav a {
+    color: #00a1de;
+    text-decoration: none;
+    background: rgba(255,255,255,0.1);
+    padding: 10px 20px;
+    margin: 0 10px;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+  }
+
+  nav a:hover {
+    background: #ffd700;
+    color: black;
+    box-shadow: 0 0 20px #ffd700;
+  }
+
+  /* AI Voice Reader Button */
+  .voice-controls {
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  button {
+    background: #ffd700;
+    color: black;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+  }
+
+  button:hover {
+    background: #00a1de;
+    color: white;
+    box-shadow: 0 0 25px #00a1de;
+  }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    background: rgba(0,0,0,0.7);
+    margin-top: 50px;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+  }
+</style>
+
+
+
+<style>
+  :root{
+    --blue:#0095d9;
+    --yellow:#ffd700;
+    --dark:#0f1720;
+    --card:#0b1320;
+    --glass: rgba(255,255,255,0.06);
+    --muted: #a3b1c2;
+    --radius:14px;
+    --shadow: 0 8px 30px rgba(2,6,23,0.6);
+    --gap:18px;
+    font-family: Inter, Poppins, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background: linear-gradient(180deg,var(--blue), #073a5a 60%, #071726);
+    color:#fff;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding:28px;
+  }
+
+  /* container */
+  .site {
+    max-width:1200px;
+    margin:0 auto;
+  }
+
+  header.shop {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    margin-bottom:26px;
+  }
+  .brand {
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .logo {
+    width:56px;height:56px;border-radius:12px;
+    background:linear-gradient(135deg,var(--yellow),#ff8a00);
+    display:flex;align-items:center;justify-content:center;color:#071726;font-weight:700;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  }
+  h1{font-size:20px;margin:0}
+  p.lead{color:var(--muted);margin:0;font-size:13px}
+
+  /* controls */
+  .controls { display:flex; gap:12px; align-items:center; }
+  .search {
+    display:flex; align-items:center; gap:8px;
+    background:var(--glass); padding:8px 12px; border-radius:12px;
+  }
+  .search input{
+    background:transparent;border:0;color:#fff;outline:none;width:220px;
+    font-size:14px;
+  }
+  .filters select, .filters button{
+    background:var(--card); border:0;color:#fff;padding:8px 12px;border-radius:10px;cursor:pointer;
+  }
+
+  /* layout */
+  .main {
+    display:grid; grid-template-columns: 1fr 340px; gap:var(--gap);
+  }
+
+  /* product grid */
+  .grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px,1fr));
+    gap:18px;
+  }
+  .card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.25));
+    border-radius:14px; padding:14px; box-shadow:var(--shadow);
+    transition: transform .22s, box-shadow .22s;
+    display:flex;flex-direction:column; gap:10px;
+  }
+  .card:hover{ transform: translateY(-6px); box-shadow: 0 18px 40px rgba(0,0,0,0.6); }
+  .img-wrap{ border-radius:12px; overflow:hidden; background:#061020; height:220px; display:flex; align-items:center; justify-content:center; }
+  .img-wrap img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+  .meta { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .title{ font-weight:600; font-size:15px; }
+  .price{ color:var(--yellow); font-weight:700; }
+
+  .card .desc{ font-size:13px; color:var(--muted); height:48px; overflow:hidden; }
+
+  .card .actions { display:flex; gap:8px; margin-top:auto; }
+  .btn {
+    border:0;padding:9px 12px;border-radius:10px;cursor:pointer;font-weight:600;
+    background:var(--yellow); color:#071726;
+  }
+  .btn.ghost { background:transparent;border:1px solid rgba(255,255,255,0.06); color:#fff; }
+
+  /* sidebar / cart */
+  aside.cart {
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.15));
+    padding:18px;border-radius:14px;height:fit-content;position:sticky;top:28px;
+  }
+  aside h3{margin:0 0 12px 0}
+  .cart-list{ display:flex; flex-direction:column; gap:12px; max-height:380px; overflow:auto; padding-right:6px; }
+  .cart-item{ display:flex; gap:12px; align-items:center; background:rgba(255,255,255,0.02); padding:8px; border-radius:10px; }
+  .cart-item img{ width:56px;height:56px; object-fit:cover; border-radius:8px }
+  .cart-item .ci-meta{ flex:1 }
+  .small{ font-size:13px;color:var(--muted) }
+  .qty{ display:flex; gap:6px; align-items:center }
+  .circle { width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.04); cursor:pointer; }
+
+  .total { display:flex; justify-content:space-between; align-items:center; margin-top:12px; font-weight:700; font-size:18px }
+  .checkout { width:100%; margin-top:12px; padding:12px; border-radius:12px; border:0; cursor:pointer; background:var(--yellow); color:#071726; font-weight:700; }
+
+  /* modal details */
+  .modal {
+    position:fixed; left:0; top:0; right:0; bottom:0; display:none;
+    align-items:center; justify-content:center; background:rgba(2,6,23,0.6); z-index:9999;
+  }
+  .modal.open{ display:flex }
+  .modal-card{ width:90%; max-width:920px; background:linear-gradient(180deg,#071628,#071726); border-radius:16px; padding:20px; display:flex; gap:18px; color:#fff; }
+  .modal-card .left{ flex:1; }
+  .modal-card .right{ width:340px; }
+
+  /* responsive */
+  @media (max-width:980px){
+    .main{ grid-template-columns: 1fr; }
+    aside.cart{ position:relative; top:auto; }
+    .img-wrap{ height:180px; }
+  }
+</style>
+</head>
+<body>
+  <div class="site">
+    <header class="shop" role="banner">
+      <div class="brand">
+        <div class="logo">BM</div>
+        <div>
+          <h1>Blac.M Clothing</h1>
+          <p class="lead">Modern clothes — local shipping — secure checkout</p>
+        </div>
+      </div>
+
+      <div class="controls" role="search">
+        <div class="search" aria-label="Search products">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="opacity:.9"><path d="M21 21l-4.35-4.35" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="search" placeholder="Search products, e.g. jacket" aria-label="Search input">
+        </div>
+        <div class="filters">
+          <select id="sort">
+            <option value="popular">Sort: Popular</option>
+            <option value="low">Price: Low → High</option>
+            <option value="high">Price: High → Low</option>
+          </select>
+        </div>
+        <div>
+          <button class="btn ghost" id="view-cart-btn" aria-haspopup="true">View Cart (<span id="cart-count">0</span>)</button>
+        </div>
+      </div>
+    </header>
+    
+  <nav class="navbar">
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li><br><br>
+      <li><a href="#">login</a></li><br><br>
+      <li><a href="#">signup</a></li><br><br>
+      <li><a href="#">Contact</a></li><br><br>
+    </ul>
+  </nav>
+
+    <main class="main" role="main">
+      <section class="products">
+        <div class="grid" id="productGrid" aria-live="polite"></div>
+      </section>
+
+      <aside class="cart" aria-label="Shopping cart">
+        <h3>🛒 Cart</h3>
+        <div class="cart-list" id="cartList"></div>
+        <div class="total"><span>Total</span><span id="cartTotal">0.00 $</span></div>
+        <button id="checkoutBtn" class="checkout">Checkout</button>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Modal product detail -->
+  <div class="modal" id="modal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="left">
+        <div class="img-wrap" id="modalImageWrap">
+          <img src="" alt="" id="modalImage" style="width:100%; height:100%; object-fit:cover; border-radius:12px">
+        </div>
+        <h2 id="modalTitle" style="margin-top:12px"></h2>
+        <p id="modalDesc" class="small" style="margin-top:8px"></p>
+      </div>
+      <div class="right">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="font-size:20px;font-weight:800;color:var(--yellow)" id="modalPrice"></div>
+          <div class="small">In stock: <span id="modalStock">0</span></div>
+        </div>
+        <div style="margin-top:12px">
+          <label class="small">Size</label><br>
+          <select id="modalSize" style="margin-top:6px;padding:8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.06);color:#fff">
+            <option>S</option><option>M</option><option>L</option><option>XL</option>
+          </select>
+        </div>
+
+        <div style="margin-top:14px" class="qty">
+          <button class="circle" id="decreaseQty">–</button>
+          <div id="modalQty">1</div>
+          <button class="circle" id="increaseQty">+</button>
+        </div>
+
+        <div style="margin-top:20px;display:flex;gap:10px">
+          <button id="addToCartModal" class="btn">Add to cart</button>
+          <button id="closeModal" class="btn ghost">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ===== sample product data (replace image paths with your own files) ===== */
+const products = [
+  { id: 'p1', title:'Rwanda Blue Jacket', price:48.00, img:'images/jacket1.jpg', desc:'Lightweight windbreaker with modern fit', stock:12, tags:['jacket','outerwear'] },
+  { id: 'p2', title:'Classic White Tee', price:18.00, img:'images/tee1.jpg', desc:'Soft cotton t-shirt, everyday essential', stock:40, tags:['tshirt','casual'] },
+  { id: 'p3', title:'Denim Jeans', price:39.50, img:'images/jeans1.jpg', desc:'Slim-fit denim with stretch', stock:22, tags:['jeans','denim'] },
+  { id: 'p4', title:'Kitenge Dress', price:55.00, img:'images/dress1.jpg', desc:'Stylish dress using traditional African fabric', stock:8, tags:['dress','traditional'] },
+  { id: 'p5', title:'Black Hoodie', price:35.00, img:'images/hoodie1.jpg', desc:'Warm hoodie, brushed inside', stock:16, tags:['hoodie','casual'] },
+  { id: 'p6', title:'Sport Shorts', price:22.00, img:'images/shorts1.jpg', desc:'Breathable sports shorts for training', stock:30, tags:['shorts','sport'] }
+
+];
+
+/* ===== app state ===== */
+let cart = {}; // {productId: {id, title, price, qty, size, img}}
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => document.querySelectorAll(sel);
+
+/* ===== render product grid ===== */
+function renderProducts(list = products){
+  const grid = document.getElementById('productGrid');
+  grid.innerHTML = '';
+  list.forEach(p => {
+    const el = document.createElement('article');
+    el.className = 'card';
+    el.innerHTML = `
+      <div class="img-wrap"><img src="${p.img}" alt="${escapeHtml(p.title)}" loading="lazy"></div>
+      <div class="meta">
+        <div class="title">${escapeHtml(p.title)}</div>
+        <div class="price">${p.price.toFixed(2)} $</div>
+      </div>
+      <div class="desc">${escapeHtml(p.desc)}</div>
+      <div class="actions">
+        <button class="btn" data-id="${p.id}" onclick="openModal('${p.id}')">Details</button>
+        <button class="btn ghost" onclick="quickAdd('${p.id}')">Add</button>
+      </div>
+       <div class="img-wrap"><img src="${p.img}" alt="${escapeHtml(p.title)}" loading="lazy"></div>
+      <div class="meta">
+        <div class="title">${escapeHtml(p.title)}</div>
+        <div class="price">${p.price.toFixed(2)} $</div>
+      </div>
+      <div class="desc">${escapeHtml(p.desc)}</div>
+      <div class="actions">
+        <button class="btn" data-id="${p.id}" onclick="openModal('${p.id}')">Details</button>
+        <button class="btn ghost" onclick="quickAdd('${p.id}')">Add</button>
+      </div>
+    `;
+    grid.appendChild(el);
+  });
+}
+
+/* ===== search & sort ===== */
+document.getElementById('search').addEventListener('input', (e)=>{
+  const q = e.target.value.trim().toLowerCase();
+  const filtered = products.filter(p => p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.tags.join(' ').includes(q));
+  renderProducts(filtered);
+});
+
+document.getElementById('sort').addEventListener('change', (e)=>{
+  const val = e.target.value;
+  let sorted = [...products];
+  if(val === 'low') sorted.sort((a,b)=>a.price-b.price);
+  if(val === 'high') sorted.sort((a,b)=>b.price-a.price);
+  renderProducts(sorted);
+});
+
+/* ===== modal logic ===== */
+const modal = document.getElementById('modal');
+let currentProduct = null;
+function openModal(id){
+  currentProduct = products.find(p=>p.id===id);
+  if(!currentProduct) return;
+  $("n.jpg").src = currentProduct.img;
+  $('a.jpeg').textContent = currentProduct.title;
+  $('c.jpeg').textContent = currentProduct.desc;
+  $('d.jpeg').textContent = currentProduct.price.toFixed(2) + ' $';
+  $('#modalStock').textContent = currentProduct.stock;
+  $('#modalQty').textContent = 1;
+   $("n.jpg").src = currentProduct.img;
+  $('a.jpeg').textContent = currentProduct.title;
+  $('c.jpeg').textContent = currentProduct.desc;
+  $('d.jpeg').textContent = currentProduct.price.toFixed(2) + ' $';
+  $('#modalStock').textContent = currentProduct.stock;
+  $('#modalQty').textContent = 1;
+  modal.classList.add('open');
+}
+$('#closeModal').addEventListener('click', ()=> modal.classList.remove('open'));
+modal.addEventListener('click', (e)=>{ if(e.target === modal) modal.classList.remove('open'); });
+
+$('#increaseQty').addEventListener('click', ()=> {
+  const q = Number($('#modalQty').textContent) + 1;
+  $('#modalQty').textContent = q;
+});
+$('#decreaseQty').addEventListener('click', ()=> {
+  const q = Number($('#modalQty').textContent);
+  if(q>1) $('#modalQty').textContent = q-1;
+});
+
+/* ===== cart functions ===== */
+function quickAdd(id){
+  const p = products.find(x=>x.id===id);
+  if(!p) return;
+  addToCart(p.id, 1, 'M');
+}
+
+$('#addToCartModal').addEventListener('click', ()=>{
+  if(!currentProduct) return;
+  const qty = Number($('#modalQty').textContent);
+  const size = $('#modalSize').value;
+  addToCart(currentProduct.id, qty, size);
+  modal.classList.remove('open');
+});
+
+function addToCart(id, qty=1, size='M'){
+  const p = products.find(x=>x.id===id);
+  if(!p) return;
+  if(cart[id]) cart[id].qty += qty;
+  else cart[id] = { id: p.id, title: p.title, price: p.price, qty: qty, size: size, img: p.img };
+  renderCart();
+}
+
+/* render cart */
+function renderCart(){
+  const list = document.getElementById('cartList');
+  list.innerHTML = '';
+  let total = 0;
+  let count = 0;
+  for(const k in cart){
+    const it = cart[k];
+    total += it.price * it.qty;
+    count += it.qty;
+    const el = document.createElement('div');
+    el.className = 'cart-item';
+    el.innerHTML = `
+      <img src="image/jpeg" alt="${escapeHtml(it.title)}">
+      <div class="ci-meta">
+        <div style="font-weight:700">${escapeHtml(it.title)}</div>
+        <div class="small">Size: ${escapeHtml(it.size)} • ${it.qty} × ${it.price.toFixed(2)} $</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+        <div class="qty">
+          <div class="circle" onclick="changeQty('${it.id}', -1)">–</div>
+          <div style="width:24px;text-align:center">${it.qty}</div>
+          <div class="circle" onclick="changeQty('${it.id}', 1)">+</div>
+        </div>
+        <button style="background:transparent;border:0;color:var(--muted);cursor:pointer" onclick="removeItem('${it.id}')">Remove</button>
+      </div>
+       <img src="image/jpeg" alt="${escapeHtml(it.title)}">
+      <div class="ci-meta">
+        <div style="font-weight:700">${escapeHtml(it.title)}</div>
+        <div class="small">Size: ${escapeHtml(it.size)} • ${it.qty} × ${it.price.toFixed(2)} $</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+        <div class="qty">
+          <div class="circle" onclick="changeQty('${it.id}', -1)">–</div>
+          <div style="width:24px;text-align:center">${it.qty}</div>
+          <div class="circle" onclick="changeQty('${it.id}', 1)">+</div>
+        </div>
+        <button style="background:transparent;border:0;color:var(--muted);cursor:pointer" onclick="removeItem('${it.id}')">Remove</button>
+      </div>
+    `;
+    list.appendChild(el);
+  }
+  $('#cartTotal').textContent = total.toFixed(2) + ' $';
+  $('#cart-count').textContent = count;
+}
+
+function changeQty(id, delta){
+  if(!cart[id]) return;
+  cart[id].qty += delta;
+  if(cart[id].qty <= 0) delete cart[id];
+  renderCart();
+}
+
+function removeItem(id){
+  delete cart[id];
+  renderCart();
+}
+
+/* checkout (dummy) */
+$('#checkoutBtn').addEventListener('click', ()=>{
+  if(Object.keys(cart).length === 0){ alert('Your cart is empty. Add items first.'); return; }
+  // simple checkout flow (dummy)
+  const name = prompt('Enter your name for order:');
+  if(!name) return;
+  alert(`Thanks ${name}! Your order of ${Object.values(cart).reduce((s,i)=>s+i.qty,0)} item(s) was placed (demo).`);
+  cart = {};
+  renderCart();
+});
+
+/* view cart button */
+$('#view-cart-btn').addEventListener('click', ()=>{
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // flash the cart section visually
+  const cartEl = document.querySelector('aside.cart');
+  cartEl.style.transform = 'translateY(-6px)';
+  setTimeout(()=> cartEl.style.transform = '', 400);
+});
+
+/* small helpers */
+function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+/* initialize */
+renderProducts();
+renderCart();
+
+/* ===== Notes for images =====
+ - Put your product images in an 'images' folder beside this index.html.
+ - Example paths used above: images/jacket1.jpg, images/tee1.jpg, images/jeans1.jpg, images/dress1.jpg, images/hoodie1.jpg, images/shorts1.jpg
+ - If you have different names or folder, update the 'img' field in the products array or move images accordingly.
+*/
+</script>
+</body>
+</html>

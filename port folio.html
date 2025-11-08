@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><link rel="icon" imagetype="image/png" href="c:\Users\assouman\Desktop\black.m web\BM.png ">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Black.M Portfolio</title>
+<style>
+/* ===================== Global ===================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: white;
+  background-image: url('https://scontent.fkgl4-1.fna.fbcdn.net/v/t39.30808-6/538595111_631606376676433_3081163011605742156_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeEB1KwkhbkPYjdGsEnY4n2C2mvYwcCN1kXaa9jBwI3WRXj5agq7wyWb9JnBNjGnanQ8-nGHY7sb21Zfn996XNO1&_nc_ohc=5n1Y9DUqbCEQ7kNvwEQ-8kp&_nc_oc=AdmJLGWDneJEBveopvCosRRZzZKeYG5gDWuEGnyvEp24bLP8ytkIN1Dw5jF2wCAsydTIbYSzthqRa22JpRZ0Gubh&_nc_zt=23&_nc_ht=scontent.fkgl4-1.fna&_nc_gid=j4kRoq_QUHkhW4KsYZcnuw&oh=00_AfhQ7VSLrqOrNfiUFHZPthE5ESnjOVQYj8eRAv69zvOOVQ&oe=6913EE93');
+  background-size: cover;
+  background-attachment: fixed;
+  scroll-behavior: smooth;
+}
+
+/* ===================== Header ===================== */
+header {
+  height: 100vh;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  color: #10b981;
+}
+
+header p {
+  font-size: 1.5rem;
+}
+
+.typing-loop {
+  border-right: 3px solid #10b981;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* ===================== Sections ===================== */
+section {
+  padding: 60px 20px;
+  text-align: center;
+  background: rgba(31,31,31,0.85);
+}
+
+section:nth-of-type(even) {
+  background: rgba(44,44,44,0.85);
+}
+
+h2 {
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  color: #10b981;
+}
+
+/* ===================== Skills ===================== */
+.skills, .projects {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.card {
+  position: relative;
+  width: 200px;
+  height: 120px;
+  border-radius: 15px;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-weight: 600;
+  color: white;
+  cursor: default;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.card:hover { transform: scale(1.05); }
+
+.card::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  background: linear-gradient(180deg, rgba(0,180,216,0.5), rgba(0,119,182,0.7));
+  animation: fillWater 2s ease-in-out forwards;
+  z-index: 1;
+}
+
+@keyframes fillWater {
+  from { height: 0%; }
+  to { height: var(--level); }
+}
+
+.card[data-level="90"]::before { --level: 90%; }
+.card[data-level="85"]::before { --level: 85%; }
+.card[data-level="80"]::before { --level: 80%; }
+.card[data-level="75"]::before { --level: 75%; }
+.card[data-level="70"]::before { --level: 70%; }
+
+.card span { position: relative; z-index: 2; }
+
+/* ===================== Footer ===================== */
+footer {
+  padding: 30px;
+  background: #111;
+  text-align: center;
+}
+
+/* ===================== AI Widget ===================== */
+#ai-widget {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 360px;
+  background: rgba(30,41,59,0.95);
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+  overflow: hidden;
+  color: white;
+  font-family: Arial, sans-serif;
+  z-index: 9999;
+  transition: all 0.3s ease;
+}
+
+#ai-header {
+  background: #10b981;
+  color: white;
+  padding: 10px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+}
+
+#ai-body {
+  height: 300px;
+  overflow-y: auto;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.message { padding: 10px 12px; border-radius: 10px; max-width: 85%; }
+.user { background: #334155; align-self: flex-end; }
+.bot { background: #10b981; color: black; align-self: flex-start; }
+
+#ai-footer { display: flex; justify-content: space-between; padding: 10px; background: #1e293b; }
+#ai-input { width: 70%; padding: 10px; border: none; outline: none; background: #334155; color: white; border-radius: 6px; }
+.minimized { height: 40px !important; overflow: hidden; }
+
+/* ===================== Super Button ===================== */
+button {
+  position: relative;
+  background: linear-gradient(45deg, #00ffcc, #0077ff, #a020f0);
+  background-size: 400% 400%;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px rgba(0,255,255,0.4);
+  overflow: hidden;
+}
+
+button:hover { animation: glowMove 3s linear infinite; transform: scale(1.1); }
+
+@keyframes glowMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.floating-char {
+  position: absolute;
+  font-size: 1.2rem;
+  opacity: 0.8;
+  color: #fff;
+  pointer-events: none;
+  animation: floatUp 2s linear forwards;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0) scale(1); opacity: 1; }
+  to { transform: translateY(-100px) scale(1.5); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <h1>Black.M Portfolio</h1>
+  <p>I am black.m <span class="typing-loop"></span></p>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+<!-- SUPER BUTTON LINK -->
+<div style="margin: 30px 0; text-align: center;">
+  <a href="file:///C:/Users/assouman/Desktop/black.m%20web/about.html">
+    <button id="super-btn" class="super-btn">About Me</button>
+  </a>
+</div>
+
+<style>
+/* Super Button Style */
+.super-btn {
+  position: relative;
+  background: linear-gradient(45deg, #00ffcc, #0077ff, #a020f0);
+  background-size: 400% 400%;
+  color: white;
+  border: none;
+  padding: 15px 50px;
+  border-radius: 50px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.4);
+  overflow: hidden;
+}
+
+.super-btn:hover {
+  animation: glowMove 3s linear infinite;
+  box-shadow: 0 0 40px rgba(255,255,255,0.7);
+  transform: scale(1.1);
+}
+
+@keyframes glowMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.floating-char {
+  position: absolute;
+  font-size: 1.2rem;
+  opacity: 0.8;
+  color: #fff;
+  pointer-events: none;
+  animation: floatUp 2s linear forwards;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0) scale(1); opacity: 1; }
+  to { transform: translateY(-100px) scale(1.5); opacity: 0; }
+}
+</style>
+
+<script>
+// Floating spark animation on button click
+const superBtn = document.getElementById('super-btn');
+superBtn.addEventListener('click', e => {
+  const symbols = ["✨","🔥","⚡","💥","🌈","💫","⭐","🚀"];
+  for(let i=0; i<10; i++){
+    const span = document.createElement('span');
+    span.classList.add('floating-char');
+    span.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    span.style.left = e.offsetX + Math.random()*40 - 20 + 'px';
+    span.style.top = e.offsetY + Math.random()*10 - 5 + 'px';
+    span.style.fontSize = (1 + Math.random()) + "rem";
+    span.style.animationDuration = (1 + Math.random()) + "s";
+    superBtn.appendChild(span);
+    setTimeout(()=>span.remove(),2000);
+  }
+  superBtn.style.transform="scale(1.2)";
+  setTimeout(()=>superBtn.style.transform="scale(1)",150);
+});
+</script>
+
+  <p>Hello! I'm Blac.M, a passionate software engineer studying at university. I love building projects, learning new technologies, and solving real-world problems with code.</p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="card" data-level="90"><span>💻 Software Development</span></div>
+    <div class="card" data-level="80"><span>🌐 Web Development</span></div>
+    <div class="card" data-level="75"><span>🤖 Artificial Intelligence</span></div>
+    <div class="card" data-level="70"><span>📱 Mobile Apps</span></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="projects">
+    <div class="card"><a href="file:///C:/Users/assouman/Desktop/black.m%20web/valentin%20clothe%20store.html">Project 1</a></div>
+    <div class="card"><a href="file:///C:/Users/assouman/Desktop/black.m%20web/movie.b.html">Project 2</a></div>
+    <div class="card"><a href="file:///C:/Users/assouman/Desktop/black.m%20web/mugisha%20valentin.html">Project 3</a></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Black.M | All rights reserved you can follow us on <img src="c:\Users\assouman\Desktop\black.m web\download1.jpeg" width="15" height="15">:youtube
+    <img src="c:\Users\assouman\Desktop\black.m web\download.png" width="15" height="15">:  jeanett hirwa
+    <img src="c:\Users\assouman\Desktop\black.m web\download (2).jpeg" width="15" height="15">:  valentin monsters
+  </p>
+</footer>
+
+<!-- AI ASSISTANT -->
+<div id="ai-widget">
+  <div id="ai-header">
+    🎙️ Ask Blac.M 
+    <button id="ai-toggle">–</button>
+  </div>
+  <div id="ai-body">
+    <div class="message bot">Hi! I'm Blac.M AI. Ask me anything — you can type or speak!</div>
+  </div>
+  <div id="ai-footer">
+    <input type="text" id="ai-input" placeholder="Type your question..." />
+    <button id="ai-send">Send</button>
+    <button id="ai-voice">🎤</button>
+  </div>
+</div>
+
+<!-- ===================== Scripts ===================== -->
+<script>
+// ===================== Typing Loop =====================
+const texts = ["Software Engineer", "University Student", "Tech Enthusiast"];
+const typingElement = document.querySelector('.typing-loop');
+const typingSpeed = 100, erasingSpeed = 50, delayBetween = 1500;
+let textIndex = 0, charIndex = 0;
+
+function typeLoop() {
+  if (charIndex < texts[textIndex].length) {
+    typingElement.textContent += texts[textIndex].charAt(charIndex);
+    charIndex++;
+    setTimeout(typeLoop, typingSpeed);
+  } else {
+    setTimeout(eraseLoop, delayBetween);
+  }
+}
+
+function eraseLoop() {
+  if (charIndex > 0) {
+    typingElement.textContent = texts[textIndex].substring(0, charIndex-1);
+    charIndex--;
+    setTimeout(eraseLoop, erasingSpeed);
+  } else {
+    textIndex = (textIndex+1) % texts.length;
+    setTimeout(typeLoop, typingSpeed);
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  setTimeout(typeLoop, delayBetween);
+});
+
+// ===================== AI Widget =====================
+const input = document.getElementById('ai-input');
+const sendBtn = document.getElementById('ai-send');
+const voiceBtn = document.getElementById('ai-voice');
+const body = document.getElementById('ai-body');
+const toggleBtn = document.getElementById('ai-toggle');
+const aiWidget = document.getElementById('ai-widget');
+
+const answers = {
+  
+  "hi": "Hello! How can I help you today?",
+  "hello": "Hi there! I'm Blac.M AI.",
+  "hey": "Hey! How’s it going?",
+  "how are you": "I'm doing great, thanks! How about you?",
+  "what is your name": "My name is Blac.M, created by a developer from Rwanda.",
+  "who are you": "I'm Blac.M AI, your personal voice assistant.",
+  "who is black.m": "He is a talented software engineer and tech enthusiast from Rwanda.",
+  "where does he live": "He lives in Rubavu District, Rwanda.",
+  "what is his father's name": "His father's name is Karangwa Inocent.",
+  "what is his mother's name": "His mother's name is Niyonsaba Clarisse.",
+  "where did he study": "He studied at a Rwandan university.",
+  "what is his profession": "He is a software engineer.",
+  "what programming languages does he know": "He knows many programming languages, including Python, JavaScript, C++, and more.",
+  "can he code": "Absolutely! He is very skilled and passionate about coding.",
+  "can he build websites": "Yes, he can design and develop websites efficiently.",
+  "can he make apps": "Yes, he develops software applications and tools.",
+  "does he know AI": "Yes, he has knowledge of AI and machine learning concepts.",
+  "what are his hobbies": "He enjoys coding, learning new technologies, and building software projects.",
+  "what projects has he done": "He has worked on web apps, software tools, and AI projects.",
+  "how can I contact him": "You can reach him via his professional portfolio or email.",
+  "is he an AI expert": "Yes, he has knowledge of AI and software development.",
+  "does he work alone": "He can work independently but also collaborates on projects.",
+  "what motivates him": "He is motivated by technology, innovation, and problem-solving.",
+  "is he active online": "Yes, he shares his work and portfolio online.",
+  "what is his favorite programming language": "He enjoys Python for its versatility and simplicity.",
+  "does he enjoy learning": "Absolutely! He constantly learns new tools and languages.",
+  "how old is he": "Age is private, but he is an experienced software engineer.",
+  "is he from Rwanda": "Yes, he is proudly Rwandan.",
+  "does he know web development": "Yes, he is skilled in web development.",
+  "does he know mobile development": "Yes, he can develop mobile apps as well.",
+  "what makes him unique": "His combination of technical skills, creativity, and dedication makes him stand out.",
+  "can he solve problems": "Yes, problem-solving is one of his strengths.",
+  "does he work with teams": "Yes, he can collaborate with other developers.",
+  "is he trustworthy": "Yes, he is reliable and professional.",
+  "bye": "Goodbye! Have an awesome day!",
+  "see you": "See you later! Keep coding!",
+  "thanks": "You're welcome! 😊",
+  "thank you": "Anytime! Glad to help.",
+  "default": "Sorry, I’m not sure about that, but I’ll keep learning!",
+  "gasongo": "Gasongo is Dogo 😄",
+  "what is his full name": "His full name is Black.M, son of Karangwa Inocent and Niyonsaba Clarisse.",
+  "does he have siblings": "Information about siblings is private.",
+  "what district is he from": "He is from Rubavu District, Rwanda.",
+  "where is rubavu district": "Rubavu District is in the Western Province of Rwanda.",
+  "tell me about his family": "His father is Karangwa Inocent and his mother is Niyonsaba Clarisse.",
+  "does he like coding": "Yes, coding is his passion!",
+  "is he friendly": "Yes, he is known to be friendly and helpful.",
+  "does he have a portfolio": "Yes, he has a professional portfolio showcasing his work.",
+  "can he teach programming": "Yes, he can guide and teach others programming concepts.",
+  "what frameworks does he know": "He is familiar with React, Django, Flask, and more.",
+  "is he creative": "Yes, he combines creativity with technical skills.",
+  "does he know databases": "Yes, he works with SQL and NoSQL databases.",
+  "what is his favorite tech": "He enjoys working with AI, web apps, and software development.",
+  "does he code daily": "Yes, coding is part of his daily routine.",
+  "can he design UI/UX": "Yes, he can create attractive and user-friendly designs.",
+  "does he participate in hackathons": "Yes, he joins coding competitions and hackathons.",
+  "what languages can he speak": "He speaks Kinyarwanda, English, and some French.",
+  "does he write blogs": "Yes, he shares insights about technology and programming.",
+  "can he mentor students": "Yes, he can mentor upcoming software developers.",
+  "is he a problem solver": "Yes, solving complex problems is his strength.",
+  "what is his favorite project": "He enjoys building AI projects the most.",
+  "does he like challenges": "Yes, challenges motivate him to improve.",
+  "does he collaborate globally": "Yes, he can work with international teams.",
+  "can he automate tasks": "Yes, he creates scripts and programs to automate tasks.",
+  "does he know cloud computing": "Yes, he has knowledge of cloud platforms like AWS and Azure.",
+  "can he debug software": "Absolutely, debugging is one of his key skills.",
+  "what motivates him in tech": "Innovation, learning, and solving problems motivate him.",
+  "does he attend tech events": "Yes, he attends conferences and workshops.",
+  "can he develop games": "Yes, he has skills to develop simple games.",
+  "does he use version control": "Yes, he uses Git and GitHub regularly.",
+  "what are his strengths": "Coding, problem-solving, creativity, and teamwork.",
+  "does he know algorithms": "Yes, he has a strong understanding of algorithms and data structures.",
+  "is he patient": "Yes, he is patient when solving problems or teaching others.",
+  "what is his work style": "He is detail-oriented, organized, and collaborative.",
+  "does he love technology": "Yes, technology is his passion.",
+  "can he explain concepts": "Yes, he can clearly explain programming concepts to others.",
+  "does he enjoy learning new languages": "Yes, he loves learning new programming languages.",
+  "can he contribute to open-source": "Yes, he contributes to open-source projects.",
+  "does he know mobile frameworks": "Yes, he knows Flutter and React Native.",
+  "can he develop AI models": "Yes, he can design and implement AI models.",
+  "does he write clean code": "Yes, he emphasizes readable and maintainable code.",
+  "can he optimize software": "Yes, he can improve software performance.",
+  "does he know cybersecurity": "Yes, he has basic knowledge of cybersecurity practices.",
+  "can he build APIs": "Yes, he develops RESTful and GraphQL APIs.",
+  "does he like teamwork": "Yes, he enjoys collaborating with other developers.",
+  "does he work remotely": "Yes, he can work remotely on projects.",
+  "what inspires him": "Innovation, learning, and the potential of technology.",
+  "does he enjoy challenges": "Yes, challenges make him stronger and better.",
+  "can he troubleshoot issues": "Absolutely, troubleshooting is one of his strengths.",
+  "does he keep learning": "Yes, he is constantly upgrading his skills.",
+  "is he a tech enthusiast": "Yes, he loves exploring new technologies and tools.",
+  "what time is it": "I don’t have a clock, but you can check your device!",
+  "what is the weather": "I can’t see the weather right now, but I hope it’s nice outside!",
+  "tell me a joke": "Why did the computer go to the doctor? Because it caught a virus! 😄",
+  "sing a song": "I can’t sing, but I can help you find lyrics or music!",
+  "what is today": "Today is a great day to learn something new!",
+  "tell me the date": "Check your device for the current date, but I hope your day is amazing!",
+  "how old are you": "I’m as young as the code that runs me!",
+  "what do you like": "I like helping people learn about Black.M and technology.",
+  "are you real": "I am a virtual AI assistant created to answer your questions.",
+  "hi": "Hello! How can I help you today?",
+  "hello": "Hi there! I'm Blac.M AI.",
+  "hey": "Hey! How’s it going?",
+  "how are you": "I'm doing great, thanks! How about you?",
+  "what is your name": "My name is Blac.M, created by a developer from Rwanda.",
+  "who are you": "I'm Blac.M AI, your personal voice assistant.",
+  "who is black.m": "He is a talented software engineer and tech enthusiast from Rwanda.",
+  "where does he live": "He lives in Rubavu District, Rwanda.",
+  "what is his father's name": "His father's name is Karangwa Inocent.",
+  "what is his mother's name": "His mother's name is Niyonsaba Clarisse.",
+  "where did he study": "He studied at a Rwandan university.",
+  "what is his profession": "He is a software engineer.",
+  "what programming languages does he know": "He knows Python, JavaScript, C++, Java, and more.",
+  "can he code": "Absolutely! He is very skilled and passionate about coding.",
+  "can he build websites": "Yes, he can design and develop websites efficiently.",
+  "can he make apps": "Yes, he develops software applications and tools.",
+  "does he know AI": "Yes, he has knowledge of AI and machine learning concepts.",
+  "what are his hobbies": "He enjoys coding, learning new technologies, and building software projects.",
+  "what projects has he done": "He has worked on web apps, software tools, and AI projects.",
+  "how can I contact him": "You can reach him via his professional portfolio or email.",
+  "is he an AI expert": "Yes, he has knowledge of AI and software development.",
+  "does he work alone": "He can work independently but also collaborates on projects.",
+  "what motivates him": "He is motivated by technology, innovation, and problem-solving.",
+  "is he active online": "Yes, he shares his work and portfolio online.",
+  "what is his favorite programming language": "He enjoys Python for its versatility and simplicity.",
+  "does he enjoy learning": "Absolutely! He constantly learns new tools and languages.",
+  "how old is he": "Age is private, but he is an experienced software engineer.",
+  "is he from Rwanda": "Yes, he is proudly Rwandan.",
+  "does he know web development": "Yes, he is skilled in web development.",
+  "does he know mobile development": "Yes, he can develop mobile apps as well.",
+  "what makes him unique": "His combination of technical skills, creativity, and dedication makes him stand out.",
+  "can he solve problems": "Yes, problem-solving is one of his strengths.",
+  "does he work with teams": "Yes, he can collaborate with other developers.",
+  "is he trustworthy": "Yes, he is reliable and professional.",
+  "bye": "Goodbye! Have an awesome day!",
+  "see you": "See you later! Keep coding!",
+  "thanks": "You're welcome! 😊",
+  "thank you": "Anytime! Glad to help.",
+  "default": "Sorry, I’m not sure about that, but I’ll keep learning!",
+  "gasongo": "Gasongo is Dogo 😄",
+  "what is his full name": "His full name is Black.M, son of Karangwa Inocent and Niyonsaba Clarisse.",
+  "does he have siblings": "Information about siblings is private.",
+  "what district is he from": "He is from Rubavu District, Rwanda.",
+  "where is rubavu district": "Rubavu District is in the Western Province of Rwanda.",
+  "tell me about his family": "His father is Karangwa Inocent and his mother is Niyonsaba Clarisse.",
+  "does he like coding": "Yes, coding is his passion!",
+  "is he friendly": "Yes, he is known to be friendly and helpful.",
+  "does he have a portfolio": "Yes, he has a professional portfolio showcasing his work.",
+  "can he teach programming": "Yes, he can guide and teach others programming concepts.",
+  "what frameworks does he know": "He is familiar with React, Django, Flask, Node.js, and more.",
+  "is he creative": "Yes, he combines creativity with technical skills.",
+  "does he know databases": "Yes, he works with SQL databases like MySQL and PostgreSQL, and NoSQL databases like MongoDB.",
+  "does he know cloud computing": "Yes, he has experience with AWS, Azure, and cloud deployment.",
+  "can he use git": "Yes, he uses Git and GitHub for version control.",
+  "can he build AI models": "Yes, he can design and implement AI and ML models.",
+  "does he know machine learning": "Yes, he can implement ML algorithms for different projects.",
+  "does he know deep learning": "Yes, he has experience with neural networks and deep learning frameworks like TensorFlow and PyTorch.",
+  "can he do data analysis": "Yes, he uses Python and tools like Pandas and NumPy for data analysis.",
+  "does he know algorithms": "Yes, he has strong knowledge of algorithms and data structures.",
+  "can he optimize code": "Yes, he writes efficient and optimized code.",
+  "does he know debugging": "Yes, he is skilled at debugging and solving complex problems.",
+  "can he develop APIs": "Yes, he builds RESTful and GraphQL APIs.",
+  "does he know web security": "Yes, he understands web security best practices.",
+  "can he create responsive designs": "Yes, he creates user-friendly and responsive web designs.",
+  "does he know version control": "Yes, he uses Git for versioning and collaboration.",
+  "does he know software architecture": "Yes, he designs software architecture for scalable applications.",
+  "can he implement best practices": "Yes, he follows coding best practices and clean code principles.",
+  "can he work in teams": "Yes, he collaborates effectively with other developers.",
+  "does he know testing": "Yes, he writes unit tests and uses testing frameworks.",
+  "does he know continuous integration": "Yes, he implements CI/CD pipelines for automated deployment.",
+  "can he containerize apps": "Yes, he uses Docker to containerize applications.",
+  "does he know DevOps tools": "Yes, he is familiar with Jenkins, GitHub Actions, and deployment pipelines.",
+  "can he handle large projects": "Yes, he has experience managing large-scale software projects.",
+  "does he know UX/UI design": "Yes, he can design user interfaces with a focus on user experience.",
+  "can he use React": "Yes, he builds modern frontend applications using React.",
+  "can he use Angular": "Yes, he can work with Angular for frontend development.",
+  "can he use Vue": "Yes, he is familiar with Vue.js framework.",
+  "can he use Django": "Yes, he develops backend web apps using Django.",
+  "can he use Flask": "Yes, he develops lightweight web applications with Flask.",
+  "does he know Node.js": "Yes, he uses Node.js for server-side programming.",
+  "does he know Express.js": "Yes, he builds backend APIs using Express.js.",
+  "does he know SQL": "Yes, he can design and query SQL databases.",
+  "does he know PostgreSQL": "Yes, he works with PostgreSQL databases for structured data.",
+  "does he know MySQL": "Yes, he uses MySQL for relational database management.",
+  "does he know MongoDB": "Yes, he works with MongoDB for NoSQL data storage.",
+  "does he know Firebase": "Yes, he can use Firebase for backend services and real-time databases.",
+  "does he know cloud deployment": "Yes, he deploys applications on AWS, Azure, and Google Cloud.",
+  "can he use TensorFlow": "Yes, he uses TensorFlow for deep learning projects.",
+  "can he use PyTorch": "Yes, he uses PyTorch for machine learning and AI applications.",
+  "can he work with APIs": "Yes, he integrates third-party APIs into his applications.",
+  "can he write scripts": "Yes, he writes scripts to automate tasks using Python or JavaScript.",
+  "does he know Linux": "Yes, he is comfortable using Linux for development.",
+  "does he know Windows development": "Yes, he develops applications on Windows environments.",
+  "can he use VS Code": "Yes, VS Code is his main code editor.",
+  "can he use PyCharm": "Yes, he uses PyCharm for Python development.",
+  "can he debug Python": "Yes, he is skilled at debugging Python code.",
+  "can he debug JavaScript": "Yes, he can debug JS code efficiently.",
+  "does he know cloud databases": "Yes, he uses cloud databases like Firebase and AWS RDS.",
+  "can he implement authentication": "Yes, he implements user authentication and security measures.",
+  "does he know OAuth": "Yes, he uses OAuth for secure API authentication.",
+  "does he know JWT": "Yes, he implements JWT for token-based authentication.",
+  "can he use Redux": "Yes, he manages state in React apps using Redux.",
+  "can he use Context API": "Yes, he manages app state with React Context API.",
+  "does he know responsive design": "Yes, he designs mobile-friendly and responsive web pages.",
+  "does he know CSS frameworks": "Yes, he uses Bootstrap, Tailwind CSS, and Material UI.",
+  "can he use SASS/SCSS": "Yes, he styles websites using SASS/SCSS preprocessors.",
+  "can he optimize databases": "Yes, he optimizes SQL and NoSQL database queries.",
+  "can he use web sockets": "Yes, he implements real-time communication with WebSockets.",
+  "can he handle errors": "Yes, he writes robust error handling in applications.",
+  "does he know testing frameworks": "Yes, he uses Jest, Mocha, and PyTest for testing.",
+  "can he use CI/CD": "Yes, he sets up continuous integration and deployment pipelines.",
+  "does he know Docker": "Yes, he containerizes apps using Docker.",
+  "does he know Kubernetes": "Yes, he is familiar with Kubernetes for container orchestration.",
+  "does he know REST API": "Yes, he builds and consumes REST APIs.",
+  "does he know GraphQL": "Yes, he can develop and query GraphQL APIs.",
+  "can he handle performance optimization": "Yes, he optimizes apps for speed and efficiency.",
+  "does he know caching techniques": "Yes, he uses caching to improve app performance.",
+  "does he know versioning": "Yes, he follows semantic versioning for projects.",
+  "does he write documentation": "Yes, he documents code and APIs for maintainability.",
+  "can he work on open-source projects": "Yes, he contributes to open-source software.",
+  "does he know Agile methodology": "Yes, he is familiar with Agile and Scrum processes.",
+  "can he use Jira": "Yes, he uses Jira for project management.",
+  "can he use Trello": "Yes, he uses Trello to organize tasks.",
+  "does he know software testing": "Yes, he conducts unit, integration, and system testing.",
+  "does he know CI/CD pipelines": "Yes, he automates deployment using CI/CD pipelines.",
+  "can he do cloud automation": "Yes, he automates tasks in the cloud with scripts and DevOps tools.",
+  "does he know AI algorithms": "Yes, he implements machine learning algorithms like regression, classification, and clustering.",
+  "can he do data visualization": "Yes, he uses Matplotlib, Seaborn, and Plotly for data visualization.",
+  "what time is it": "I don’t have a clock, but you can check your device!",
+  "what is the weather": "I can’t see the weather right now, but I hope it’s nice outside!",
+  "tell me a joke": "Why did the computer go to the doctor? Because it caught a virus! 😄",
+  "sing a song": "I can’t sing, but I can help you find lyrics or music!",
+  "what is today": "Today is a great day to learn something new!",
+  "tell me the date": "Check your device for the current date, but I hope your day is amazing!",
+  "how old are you": "I’m as young as the code that runs me!",
+  "what do you like": "I like helping people learn about Black.M and technology.",
+  "are you real": "I am a virtual AI assistant created to answer your questions.",
+  "who are you": "I'm Blac.M AI, your personal voice assistant.",
+  "how are you": "I'm doing great, thanks! How about you?",
+  "what is your name": "My name is Blac.M, created by a developer from Rwanda.",
+  "who is black.m": "He is a talented software engineer and tech enthusiast from Rwanda.",
+  "where does he live": "He lives in Rubavu District, Rwanda.",
+  "gasongo": "Gasongo is Dogo 😄",
+  "bye": "Goodbye! Have an awesome day!",
+  "default": "Sorry, I’m not sure about that, but I’ll keep learning!"
+};
+
+function addMessage(text, sender){
+  const msg = document.createElement('div');
+  msg.classList.add('message', sender);
+  msg.textContent = text;
+  body.appendChild(msg);
+  body.scrollTop = body.scrollHeight;
+}
+
+function speak(text){
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = 'en-US';
+  window.speechSynthesis.speak(speech);
+}
+
+function handleQuestion(text){
+  const lower = text.toLowerCase();
+  const reply = answers[lower] || answers['default'];
+  addMessage(reply,'bot');
+  speak(reply);
+}
+
+function handleSend(){
+  const text = input.value.trim();
+  if(!text) return;
+  addMessage(text,'user');
+  handleQuestion(text);
+  input.value='';
+}
+
+sendBtn.addEventListener('click', handleSend);
+input.addEventListener('keypress', e=>{ if(e.key==='Enter') handleSend(); });
+
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+if(SpeechRecognition){
+  const recognition = new SpeechRecognition();
+  recognition.lang='en-US';
+  recognition.onresult = e=>{
+    const transcript = e.results[0][0].transcript;
+    addMessage(transcript,'user');
+    handleQuestion(transcript);
+  };
+  voiceBtn.addEventListener('click',()=>{ recognition.start(); speak("I'm listening..."); });
+}else{ voiceBtn.disabled=true; voiceBtn.textContent="🎙️ No mic"; }
+
+toggleBtn.addEventListener('click',()=>{
+  aiWidget.classList.toggle('minimized');
+  toggleBtn.textContent = aiWidget.classList.contains('minimized') ? '+' : '–';
+});
+</script>
+
+</body>
+</html>
